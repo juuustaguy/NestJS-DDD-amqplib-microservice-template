@@ -1,0 +1,47 @@
+# Optional: NestJS in a container (auto-runs npm run start:dev).
+# Copy to docker-compose.override.yml, then: docker compose up -d
+#
+# External network greenex_backend — access to RabbitMQ (hostname rabbitmq).
+# The network name on the host must already exist (see `name` below).
+
+services:
+  db-psql17:
+    networks:
+      default: {}
+
+  node:
+    build: ./docker/node
+    restart: unless-stopped
+    working_dir: /example-service/app
+    volumes:
+      - .:/example-service/app
+    ports:
+      - "127.0.0.1:3006:3006"
+    environment:
+      EXAMPLE_SERVICE_PORT: "3006"
+      EXAMPLE_SERVICE_DB_HOST: db-psql17
+      EXAMPLE_SERVICE_DB_PORT: "5432"
+      EXAMPLE_SERVICE_DB_NAME: example-service-development
+      EXAMPLE_SERVICE_DB_USER: example-service-development
+      EXAMPLE_SERVICE_DB_PASSWORD: development
+      EXAMPLE_SERVICE_CONSOLE_LOGGER_ENABLE: "1"
+      EXAMPLE_SERVICE_RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672/"
+      TZ: Europe/Moscow
+    networks:
+      default:
+        ipv4_address: 172.30.233.10
+      greenex_backend: {}
+    depends_on:
+      db-psql17:
+        condition: service_healthy
+
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.233.0/24
+          gateway: 172.30.233.1
+  greenex_backend:
+    external: true
+    name: docker-greenex-php8_default

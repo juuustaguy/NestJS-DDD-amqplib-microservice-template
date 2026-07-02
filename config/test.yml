@@ -1,0 +1,3 @@
+# Loaded when NODE_ENV=test (Jest, e2e). Do not store production secrets here.
+application:
+  httpLoggerUrl: null

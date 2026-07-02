@@ -1,0 +1,24 @@
+# Local infrastructure: PostgreSQL.
+# NestJS on host: npm run start:dev (see README).
+# NestJS in Docker (optional): cp docker-compose.override.example.yml docker-compose.override.yml
+#   then docker compose up -d
+
+services:
+  db-psql17:
+    build: ./docker/postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_PASSWORD=development
+    ports:
+      - "127.0.0.1:5436:5432/tcp"
+    volumes:
+      - db_psql_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+volumes:
+  db_psql_data:

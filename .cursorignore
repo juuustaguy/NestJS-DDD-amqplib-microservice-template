@@ -1,0 +1,2 @@
+# Exclude from Cursor indexing (configs with secrets)
+config/local.yml

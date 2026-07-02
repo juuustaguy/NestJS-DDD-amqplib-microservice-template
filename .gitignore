@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-tmp/
+coverage/
+.env
+docker-compose.override.yml
+config/local.yml
+*.log
+.idea/

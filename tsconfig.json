@@ -1,0 +1,38 @@
+{
+  "files": ["node_modules/jest-extended/types/index.d.ts"],
+  "include": ["src/**/*", "test/**/*"],
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+    "esModuleInterop": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./src",
+    "incremental": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": true,
+    "strictBindCallApply": true,
+    "strictFunctionTypes": true,
+    "noFallthroughCasesInSwitch": false,
+    "paths": {
+      "@example/infrastructure/*": ["infrastructure/*"],
+      "@example/domain/*": ["domain/*"],
+      "@example/environment/*": ["environments/*"],
+      "@example/app-customs/*": ["app/customs/*"],
+      "@example/app-consumer/*": ["app/consumer/*"],
+      "@example/app-service/*": ["app/service/*"],
+      "@example/app-core": ["app/core/index"],
+      "@example/test/*": ["test-helpers/*"],
+      "@example/sharable": ["sharable/index"]
+    }
+  }
+}
